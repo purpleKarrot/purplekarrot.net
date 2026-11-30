@@ -42,17 +42,26 @@ def get_write_relays(config):
     ]
 
 
+def get_metadata_relays(config, event_type):
+    """Return write relays and any additional discovery relays for this event type."""
+    write_relays = get_write_relays(config)
+    discovery_relays = config.get("discovery_relays", {}).get(event_type, [])
+    return list(dict.fromkeys(write_relays + discovery_relays))
+
+
 def publish_profile(config):
+    """Publish profile metadata to write relays and profile discovery relays."""
     profile = config.get("profile", {})
     created_at = run(f"git log -1 --format=%ct -- {CONFIG}")
     args = ["nak", "event", "--kind", "0", "--created-at", created_at]
     args.extend(["--content", json.dumps(profile, separators=(",", ":"))])
 
-    args += get_write_relays(config)
+    args += get_metadata_relays(config, "profile")
     subprocess.run(args, stdout=subprocess.DEVNULL, check=True)
 
 
 def publish_relays(config):
+    """Advertise configured read/write relays to write relays and relay-list indexes."""
     created_at = run(f"git log -1 --format=%ct -- {CONFIG}")
     args = [
         "nak",
@@ -75,7 +84,7 @@ def publish_relays(config):
         elif write:
             args.append(f"--tag=r={url}=write")
 
-    args += get_write_relays(config)
+    args += get_metadata_relays(config, "relay_list")
     subprocess.run(args, stdout=subprocess.DEVNULL, check=True)
 
 

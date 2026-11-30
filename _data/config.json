@@ -10,8 +10,13 @@
   },
   "relays": [
     { "url": "wss://nos.lol" },
-    { "url": "wss://relay.primal.net" }
+    { "url": "wss://relay.primal.net" },
+    { "url": "wss://nostr.bitcoiner.social", "read": false }
   ],
+  "discovery_relays": {
+    "profile": ["wss://purplepag.es"],
+    "relay_list": ["wss://purplepag.es", "wss://indexer.coracle.social"]
+  },
   "pubkey": "0f061fe4e6852250274ed3d786759168366c6a1cbdc1cc2dbb2d6a0e944cdb2b",
   "site": {
     "tagline": "Gedankenexperimente",
