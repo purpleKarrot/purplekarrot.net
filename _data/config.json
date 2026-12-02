@@ -9,9 +9,9 @@
     "nip05": "_@purplekarrot.net"
   },
   "relays": [
+    { "url": "wss://bitcoiner.social" },
     { "url": "wss://nos.lol" },
-    { "url": "wss://relay.primal.net" },
-    { "url": "wss://nostr.bitcoiner.social", "read": false }
+    { "url": "wss://relay.primal.net" }
   ],
   "discovery_relays": {
     "profile": ["wss://purplepag.es"],
