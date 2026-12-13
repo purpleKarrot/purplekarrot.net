@@ -10,8 +10,9 @@
   },
   "relays": [
     { "url": "wss://bitcoiner.social" },
-    { "url": "wss://nostr.azzamo.net" },
     { "url": "wss://nos.lol" },
+    { "url": "wss://nostr.azzamo.net" },
+    { "url": "wss://relay.damus.io" },
     { "url": "wss://relay.primal.net" }
   ],
   "discovery_relays": {
