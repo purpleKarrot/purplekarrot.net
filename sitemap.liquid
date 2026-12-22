@@ -1,0 +1,19 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://purplekarrot.net/</loc>
+  </url>
+  {%- for post in collections.posts %}
+  <url>
+    <loc>https://purplekarrot.net{{ post.url | escape }}</loc>
+    {%- if post.data.updated %}
+    <lastmod>{{ post.data.updated }}</lastmod>
+    {%- endif %}
+  </url>
+  {%- endfor %}
+</urlset>

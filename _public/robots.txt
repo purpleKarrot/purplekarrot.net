@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://purplekarrot.net/sitemap.xml
