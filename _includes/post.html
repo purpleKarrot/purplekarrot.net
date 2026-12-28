@@ -4,6 +4,9 @@ layout: default
 
 <article>
   <h1>{{ title }}</h1>
+  {% if summary %}
+    <p class="lead">{{ summary }}</p>
+  {% endif %}
   <p class="post-date">
     <span>Published <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%d %b %Y" }}</time>
     {% assign published = page.date | date: "%Y-%m-%d" %}

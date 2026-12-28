@@ -64,7 +64,7 @@ small, .post-date, footer { color: var(--muted); font-size: 0.9rem; }
 main {
     padding-block: clamp(2rem, 6vw, 4rem);
 
-    p:not(.post-date), article li {
+    article p:not(.post-date, .lead), article li {
         text-align: justify;
         hyphens: auto;
     }
@@ -95,13 +95,31 @@ main > h1, article > h1:first-child, .posts h2 {
     }
 }
 
-.posts p, .lead { margin: 0; color: var(--muted); }
+.posts time {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.posts h2 { margin-block: 0.2rem 0.4rem; }
+.posts p, .lead {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.lead {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
 .post-date {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
     margin-block: 0 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
 }
 .post-metadata {
     margin-inline-start: auto;
