@@ -21,7 +21,4 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addWatchTarget("**/*.css");
-  eleventyConfig.addBundle("css", {
-    bundleHtmlContentFromSelector: "style",
-  });
 }

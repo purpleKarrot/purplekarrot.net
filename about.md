@@ -1,7 +1,12 @@
 ---
-layout: about
-title: About me
+layout: default
+eleventyComputed:
+  title: "About {{ config.profile.display_name }}"
 ---
+
+# About me
+
+<img class="avatar" src="{{ config.profile.picture }}" alt="{{ config.profile.display_name }}" width="80" height="80">
 
 Hi, I'm {{ config.profile.display_name }}. You might know me as
 [{{ config.profile.name }}](https://github.com/{{ config.site.github }}).
