@@ -29,6 +29,15 @@ a {
 }
 
 body > header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+
+    .about {
+        margin-left: auto;
+        font-size: 1rem;
+    }
+
     padding-block: 1.25rem;
     border-bottom: 1px solid var(--line);
     color: #505050;
@@ -40,6 +49,14 @@ body > header {
         text-align: center;
         small { display: none; }
     }
+}
+
+.support {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
 }
 
 body > footer {
@@ -77,7 +94,12 @@ h1, h2, h3, h4 {
     letter-spacing: -0.025em;
 }
 
-main > h1, article > h1:first-child, .posts h2 {
+main > h1, article > h1:first-child {
+    margin-top: 0;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+}
+
+.posts h2 {
     margin-top: 0;
     font-size: 1.6875rem;
     font-weight: 400;
@@ -161,6 +183,12 @@ pre {
     line-height: 1.5;
 
     code { padding: 0; background: none; }
+}
+
+.avatar {
+    float: right;
+    margin: 0 0 1rem 1rem;
+    border-radius: 50%;
 }
 
 img, iframe { max-width: 100%; }
