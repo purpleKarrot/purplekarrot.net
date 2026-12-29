@@ -5,15 +5,14 @@ layout: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for entry in collections.all %}
+  {%- if entry.url %}
   <url>
-    <loc>https://purplekarrot.net/</loc>
-  </url>
-  {%- for post in collections.posts %}
-  <url>
-    <loc>https://purplekarrot.net{{ post.url | escape }}</loc>
-    {%- if post.data.updated %}
-    <lastmod>{{ post.data.updated }}</lastmod>
+    <loc>https://purplekarrot.net{{ entry.url | escape }}</loc>
+    {%- if entry.data.updated %}
+    <lastmod>{{ entry.data.updated }}</lastmod>
     {%- endif %}
   </url>
+  {%- endif %}
   {%- endfor %}
 </urlset>

@@ -1,4 +1,7 @@
-export const data = { permalink: "/.well-known/nostr.json" };
+export const data = {
+  permalink: "/.well-known/nostr.json",
+  eleventyExcludeFromCollections: true,
+};
 
 export function render({ collections, config }) {
   const relays = config.relays.filter(({ write = true }) => write).map(({ url }) => url);
