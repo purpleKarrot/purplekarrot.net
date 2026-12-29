@@ -51,10 +51,11 @@ all three CTest build models:
 - **Continuous:** triggered by a change to an announced repository state.
 - **Nightly:** triggered by a scheduled event.
 
-I want to dedicate machines to testing open-source software, maintain my own
-build configurations, and reuse them across projects. I want to experiment with
-new compilers, sanitizers, and static analysis tools without having to modify
-the projects I test.
+Floyd allows operators to dedicate machines to testing multiple open-source
+projects, maintain build configurations independently of those projects, and
+reuse them across projects. This enables experimentation with new compilers,
+sanitizers, and static analysis tools without requiring changes to the projects
+being tested.
 
 With Nostr, Floyd can finally become the independent build butler I want it to
 be.
