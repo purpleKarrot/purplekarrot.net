@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ description | default: summary | escape }}">
   <title>{{ title | escape }}</title>
+  <link rel="alternate" type="application/atom+xml" title="{{ config.profile.name | escape }} — {{ config.site.tagline | escape }}" href="/atom.xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>{% include "style.css" %}</style>
@@ -11,15 +13,14 @@
 <body>
   <header>
     <a href="/" title="Home">{{ config.profile.name }}</a>
-    <small>{{ config.site.tagline }}</small>
-    <a class="about" href="/about/">About</a>
+    <a href="/about/">About</a>
   </header>
   <main>
     {{ content }}
   </main>
   <footer>
     <small>Copyright © {{ "now" | date: "%Y" }} <strong>{{ config.profile.display_name }}</strong></small>
-    <nav aria-label="Social profiles">
+    <nav aria-label="Social profiles and feed">
       <a rel="me" href="https://github.com/{{ config.site.github }}" aria-label="GitHub" title="GitHub">
         <img src="/images/github.svg" alt="" width="16" height="16">
       </a>
@@ -28,6 +29,9 @@
       </a>
       <a rel="me" href="https://linkedin.com/in/{{ config.site.linkedin }}" aria-label="LinkedIn" title="LinkedIn">
         <img src="/images/linkedin.svg" alt="" width="16" height="16">
+      </a>
+      <a href="/atom.xml" aria-label="Atom feed" title="Atom feed">
+        <img src="/images/rss.svg" alt="" width="16" height="16">
       </a>
     </nav>
   </footer>

@@ -1,16 +1,17 @@
 ---
-layout: default
+layout: page
 eleventyComputed:
-  title: "{{ config.profile.name }} · {{ config.site.tagline }}"
+  description: "{{ config.site.description }}"
+  title: "{{ config.site.tagline }}"
 ---
 
 {% assign posts = collections.posts | reverse %}
-<ol class="posts">
+<ol>
   {% for post in posts %}
   <li>
     <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%d %b %Y" }}</time>
-    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
-    <p>{{ post.data.summary }}</p>
+    <h2><a href="{{ post.url }}">{{ post.data.title | escape }}</a></h2>
+    <p>{{ post.data.summary | escape }}</p>
   </li>
   {% endfor %}
 </ol>

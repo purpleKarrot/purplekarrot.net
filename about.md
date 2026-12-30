@@ -1,10 +1,9 @@
 ---
-layout: default
+layout: page
 eleventyComputed:
+  description: "{{ config.profile.description }}"
   title: "About {{ config.profile.display_name }}"
 ---
-
-# About me
 
 <img class="avatar" src="{{ config.profile.picture }}" alt="{{ config.profile.display_name }}" width="80" height="80">
 
@@ -52,9 +51,14 @@ relying on a centralized collaboration platform.
 
 <h2 id="support">Sponsorship and collaboration</h2>
 
-Sponsorship can support my ongoing development work or fund specific features
-and improvements. If you need help with your development tooling or have
-particular requirements, get in touch to discuss a collaboration.
+My ambition is to establish an independent research and development lab where a
+small team of engineers can turn ideas into working software, experiment with
+new approaches, and pursue the ones that prove useful. The projects described
+above are examples of what I want to accomplish.
+
+I am looking for people and organizations who share this vision and want to help
+build and fund such a lab. If you are interested in making this possible, or
+have particular development tooling requirements, please get in touch.
 
 In addition to
 [GitHub Sponsors](https://github.com/sponsors/{{ config.site.github }}),

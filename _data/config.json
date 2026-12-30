@@ -3,6 +3,7 @@
     "name": "purpleKarrot",
     "display_name": "Daniel Pfeifer",
     "about": "executive high priest of blowing your mind",
+    "description": "Daniel Pfeifer is an open source developer working on Bitcoin Core, CMake, and tools for decentralized software development.",
     "picture": "https://avatars.githubusercontent.com/u/185240",
     "website": "https://purplekarrot.net",
     "lud16": "purplekarrot@blink.sv",
@@ -21,6 +22,7 @@
   "pubkey": "0f061fe4e6852250274ed3d786759168366c6a1cbdc1cc2dbb2d6a0e944cdb2b",
   "site": {
     "tagline": "Gedankenexperimente",
+    "description": "Daniel Pfeifer writes about CMake, Bitcoin Core, Nostr, and tools for decentralized software development.",
     "github": "purplekarrot",
     "linkedin": "purplekarrot",
     "email": "daniel@pfeifer-mail.de"

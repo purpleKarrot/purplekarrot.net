@@ -3,23 +3,27 @@ layout: default
 ---
 
 <article>
-  <h1>{{ title }}</h1>
-  {% if summary %}
-    <p class="lead">{{ summary }}</p>
-  {% endif %}
-  <p class="post-date">
-    <span>Published <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%d %b %Y" }}</time>
-    {% assign published = page.date | date: "%Y-%m-%d" %}
-    {% if updated and updated != published %}
-      · Updated <time datetime="{{ updated | date: "%Y-%m-%d" }}">{{ updated | date: "%d %b %Y" }}</time>
-    {% endif %}</span>
-    <a class="post-metadata post-reactions" data-nostr-metadata hidden aria-live="polite" aria-label="Open reactions in a Nostr app" title="Open in a Nostr app"></a>
-  </p>
+  <header>
+    <h1>{{ title | escape }}</h1>
+    {% if summary %}
+      <p>{{ summary | escape }}</p>
+    {% endif %}
+    <div>
+      <span>Published <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%d %b %Y" }}</time>
+      {% assign published = page.date | date: "%Y-%m-%d" %}
+      {% if updated and updated != published %}
+        · Updated <time datetime="{{ updated | date: "%Y-%m-%d" }}">{{ updated | date: "%d %b %Y" }}</time>
+      {% endif %}</span>
+      <a data-nostr-metadata hidden aria-live="polite" aria-label="Open reactions in a Nostr app" title="Open in a Nostr app"></a>
+    </div>
+  </header>
   {{ content }}
+  <footer>
+    <p>
+      If you found this article useful, please share it with someone who might enjoy it
+      and consider <a href="/about/#support">supporting my work</a>.
+    </p>
+  </footer>
 </article>
-<p class="support">
-  If you found this article useful, please share it with someone who might enjoy it
-  and consider <a href="/about/#support">supporting my work</a>.
-</p>
 <script src="/nostr-tools.js" defer></script>
 <script type="module" src="/post-metadata.js"></script>

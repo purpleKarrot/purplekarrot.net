@@ -1,0 +1,30 @@
+---
+permalink: /atom.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>{{ config.profile.name | escape }} — {{ config.site.tagline | escape }}</title>
+  <subtitle>{{ config.site.description | escape }}</subtitle>
+  <id>{{ config.profile.website }}/</id>
+  <link href="{{ config.profile.website }}/"/>
+  <link href="{{ config.profile.website }}/atom.xml" rel="self"/>
+  <author><name>{{ config.profile.display_name | escape }}</name></author>
+  {%- assign latest = "" %}
+  {%- for post in collections.posts reversed %}
+  {%- assign url = config.profile.website | append: post.url | escape %}
+  {%- assign published = post.date | date: "%Y-%m-%d" %}
+  {%- assign updated = post.data.updated | default: published %}
+  {%- if updated > latest %}{% assign latest = updated %}{% endif %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <id>{{ url }}</id>
+    <link href="{{ url }}"/>
+    <published>{{ published }}T00:00:00Z</published>
+    <updated>{{ updated }}T00:00:00Z</updated>
+    <summary>{{ post.data.summary | escape }}</summary>
+  </entry>
+  {%- endfor %}
+  <updated>{{ latest }}T00:00:00Z</updated>
+</feed>
