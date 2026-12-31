@@ -77,6 +77,13 @@ and execution strategy.
 
 Bitcoin Core itself should be its primary consumer.
 
+This architectural separation follows the
+[Dependency Inversion Principle](https://www.cs.utexas.edu/~downing/papers/DIP-1996.pdf).
+Consensus validation defines the policy; the mechanisms for storing and managing
+the information required for validation are implementation details. The
+abstractions should therefore be defined by the requirements of validation, not
+by those of state management.
+
 Such a component would allow us to test and fuzz consensus rules independently
 of the node implementation, perform differential testing against other
 implementations, and evolve state management and execution strategies without
