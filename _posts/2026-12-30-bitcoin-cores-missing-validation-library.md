@@ -93,10 +93,10 @@ makes future modifications risky in the first place.
 As
 [Josie pointed out](https://github.com/bitcoin/bitcoin/issues/35904#issuecomment-5394035282),
 an eventual post-quantum upgrade may require invasive changes to validation and
-its execution. The recent discussion about
-[quality assurance in Bitcoin's post-quantum efforts](https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709)
-makes the absence of a dedicated validation testing interface particularly
-striking.
+its execution. With concrete proposals for a cryptography upgrade, such as
+[Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789),
+now under discussion, the need for these architectural preparations has become
+considerably more pressing.
 
 ## Getting there
 
