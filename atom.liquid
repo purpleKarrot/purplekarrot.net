@@ -11,20 +11,22 @@ layout: false
   <link href="{{ config.profile.website }}/"/>
   <link href="{{ config.profile.website }}/atom.xml" rel="self"/>
   <author><name>{{ config.profile.display_name | escape }}</name></author>
+  {%- capture footer %}<hr>{% include 'post-footer.html' %}{% endcapture %}
   {%- assign latest = "" %}
   {%- for post in collections.posts reversed %}
-  {%- assign url = config.profile.website | append: post.url | escape %}
+  {%- assign url = config.profile.website | append: post.url %}
   {%- assign published = post.date | date: "%Y-%m-%d" %}
   {%- assign updated = post.data.updated | default: published %}
   {%- if updated > latest %}{% assign latest = updated %}{% endif %}
   <entry>
     <title>{{ post.data.title | escape }}</title>
-    <id>{{ url }}</id>
-    <link href="{{ url }}"/>
-    <published>{{ published }}T00:00:00Z</published>
-    <updated>{{ updated }}T00:00:00Z</updated>
+    <id>{{ url | escape }}</id>
+    <link href="{{ url | escape }}"/>
+    <published>{{ published }}T12:00:00Z</published>
+    <updated>{{ updated }}T12:00:00Z</updated>
     <summary>{{ post.data.summary | escape }}</summary>
+    <content type="html">{{ post.content | append: footer | transformWithHtmlBase: url, "" | escape }}</content>
   </entry>
   {%- endfor %}
-  <updated>{{ latest }}T00:00:00Z</updated>
+  <updated>{{ latest }}T12:00:00Z</updated>
 </feed>
