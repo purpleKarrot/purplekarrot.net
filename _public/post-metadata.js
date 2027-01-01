@@ -19,12 +19,12 @@ function reactionEmoji(content) {
 }
 
 /** Collect reaction emoji, deduplicating copies returned by different relays. */
-function collectReactions(events, article, address) {
+function collectReactions(events, articleId, address) {
   const reactions = [];
   const seen = new Set();
   for (const event of events) {
     if (event.kind !== 7 || seen.has(event.id)) continue;
-    if (tag(event, "e") !== article.id && tag(event, "a") !== address) continue;
+    if (tag(event, "e") !== articleId && tag(event, "a") !== address) continue;
     seen.add(event.id);
     const emoji = reactionEmoji(event.content);
     if (emoji) reactions.push(emoji);
@@ -33,11 +33,8 @@ function collectReactions(events, article, address) {
 }
 
 /** Render reaction bubbles as a single link to the Nostr article. */
-function renderMetadata(element, reactions = [], pointer) {
-  element.replaceChildren();
-  element.hidden = reactions.length === 0;
-  if (element.hidden) return;
-
+function renderMetadata(element, reactions, pointer) {
+  element.hidden = false;
   element.href = `nostr:${pointer}`;
   for (const emoji of reactions) {
     const reaction = element.ownerDocument.createElement("span");
@@ -55,7 +52,6 @@ async function fetchJson(url) {
 
 /** Resolve this path through NIP-AD and display a bounded relay snapshot. */
 async function loadMetadata(element, tools) {
-  renderMetadata(element);
   const pool = new tools.SimplePool();
   try {
     const directory = await fetchJson("/.well-known/nostr.json");
@@ -77,14 +73,13 @@ async function loadMetadata(element, tools) {
       query({ kinds: [7], "#e": [id] }),
       query({ kinds: [7], "#a": [address] }),
     ]);
-    if (![...pool.listConnectionStatus().values()].some(Boolean)) return;
-    const reactions = collectReactions([...byId, ...byAddress], article, address);
+    const reactions = collectReactions([...byId, ...byAddress], id, address);
     if (!reactions.length) return;
 
     const pointer = tools.nip19.naddrEncode({ kind, pubkey, identifier, relays });
     renderMetadata(element, reactions, pointer);
   } catch {
-    renderMetadata(element);
+    // The link stays hidden when the directory or relays are unavailable.
   } finally {
     pool.destroy();
   }
